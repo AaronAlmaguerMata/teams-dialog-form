@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registrar Incidencia</title></head>
+  <body>
+    <h2>Registrar Incidencia</h2>
+    <form id="form">
+      <label>Departamento</label><input name="department" required>
+      <label>Descripción</label><textarea name="description" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <!-- TeamsJS v2 -->
+    <script src="https://res.cdn.office.net/teams-js/2.0.0/js/MicrosoftTeams.min.js"></script>
+    <script>
+      (async () => {
+        // Requisito en TeamsJS v2: inicializar antes de usar diálogos
+        await microsoftTeams.app.initialize(); // :contentReference[oaicite:0]{index=0}
+
+        document.getElementById('form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(e.target).entries());
+
+          // (Opcional) Aquí harías un fetch/POST a tu Flow/Freshservice
+          // await fetch('https://tu-endpoint', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) })
+
+          // Cierra el modal devolviendo un pequeño resultado
+          microsoftTeams.dialog.submit({ status: "ok", data }); // :contentReference[oaicite:1]{index=1}
+        });
+      })();
+    </script>
+  </body>
+</html>
